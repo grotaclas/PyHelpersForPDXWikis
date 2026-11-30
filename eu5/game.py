@@ -1,6 +1,7 @@
 from functools import cached_property
 from pathlib import Path
 
+from common.game_path import GamePath
 from common.paradox_lib import Game
 from PyHelpersForPDXWikis.localsettings import EU5DIR, EU5DIR_DOCUMENTS
 try:
@@ -123,3 +124,13 @@ class EuropaUniversalisV(Game):
 
 
 eu5game = EuropaUniversalisV()
+
+class Eu5GamePath(GamePath):
+    def content_folders(self) -> list[Path]:
+        folders: list[Path] = []
+        if (self / 'dlc').exists():
+            for folder in (self / 'dlc').iterdir():
+                if folder.is_dir():
+                    folders.append(folder)
+
+        return super().content_folders() + sorted(folders)

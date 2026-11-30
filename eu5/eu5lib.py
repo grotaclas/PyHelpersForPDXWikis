@@ -1837,6 +1837,7 @@ class EventFile(ParsableObject):
     scripted_effects: dict[str, ScriptedEffect]
     scripted_triggers: dict[str, ScriptedTrigger]
     events: dict[str, Event]
+    dlc_folder: str | None = None
 
 
 class DLC(Eu5AdvancedEntity):
