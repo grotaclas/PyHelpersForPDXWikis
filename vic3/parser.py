@@ -604,6 +604,7 @@ class Vic3Parser(JominiParser):
         }
         template_chars = self.parse_nameable_entities(f'common/character_templates/', Character,
                                                       transform_value_functions=transform_value_functions,
+                                                      allow_empty_entities=True,
                                                       extra_data_functions={'is_template': lambda name, data: True,
                                                                             'start': self._character_start,
                                                                             'end': self._character_end,
