@@ -28,7 +28,7 @@ class Vic3Parser(JominiParser):
         super().__init__(VIC3DIR / 'game')
         self.localizer = Vic3Localizer(VIC3DIR)
 
-    def parse_dlc_from_conditions(self, conditions: Tree):
+    def parse_dlc_from_conditions(self, conditions: Tree, dlc_connection_string: str|None = None):
         feature_dlc_map = {
             'agitators': 'Voice of the People',
             'exiles': 'Voice of the People',
@@ -52,7 +52,7 @@ class Vic3Parser(JominiParser):
             'ip5_content': 'State and Revolution',
         }
         dlcs = []
-        for key, value in conditions:
+        for key, value in conditions.iterate_with_duplicates():
             if key == 'has_dlc_feature':
                 dlcs.append(feature_dlc_map[value])
             elif key == 'has_v2_soundtrack_dlc_trigger' and value == 'yes':
@@ -65,11 +65,20 @@ class Vic3Parser(JominiParser):
                 dlcs.append('Songs of the Homeland')
             elif key == 'has_agitators_cosmetics_dlc_trigger' and value == 'yes':
                 dlcs.append('Voice of the People')
+            elif key == 'OR':
+                if dlc_connection_string is None:
+                    dlcs.append(self.parse_dlc_from_conditions(value, ' or '))
+                else:
+                    raise Exception(f'multiple DLC condition types are not supported. Got "{dlc_connection_string}" and "OR"')
             else:
                 raise Exception(f'unknown condition {key}: {value}')
         if len(dlcs) > 1:
-            raise Exception(f'more than one DLC is not supported: {dlcs}')
-        return dlcs[0]
+            if dlc_connection_string is None:
+                raise Exception(f'more than one DLC is not supported in this way: {dlcs}')
+            else:
+                return dlc_connection_string.join(dlcs)
+        else:
+            return dlcs[0]
 
     def parse_advanced_entities(self, folder: str, entity_class: Type[AE],
     							extra_data_functions: dict[str, Callable[[str, Tree], Any]] = None,
