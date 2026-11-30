@@ -146,47 +146,47 @@ all files which they support or a specific function can be specified as command 
 the `generate_` prefix from the method name. For example `python3 vic3/generate_tables.py decree_table`. The following
 scripts exist currently:
 
-#### vic3/generate_tables.py
+#### [vic3/generate_tables.py](./vic3/generate_tables.py)
 
 generates many tables
 
-#### vic3/generate_articles.py
+#### [vic3/generate_articles.py](./vic3/generate_articles.py)
 
 generates the [Vickypedia](https://vic3.paradoxwikis.com/Vickypedia)
 
-#### vic3/generate_building_tables.py
+#### [vic3/generate_building_tables.py](./vic3/generate_building_tables.py)
 
 generates tables of buildings and production methods
 
-#### aow4/generate_tables.py
+#### [aow4/generate_tables.py](./aow4/generate_tables.py)
 
 currently the only script for Age of Wonders 4. Generates several tables
 
-#### eu5/generate_lua_data.py
+#### [eu5/generate_lua_data.py](./eu5/generate_lua_data.py)
 
 generates most lua modules for the eu5 wiki
 
-#### eu5/generate_tables.py
+#### [eu5/generate_tables.py](./eu5/generate_tables.py)
 
 generates most tables for the eu5 wiki
 
-#### eu5/helper.py
+#### [eu5/helper.py](./eu5/helper.py)
 
 can generate new classes, parsers and table generators. kind of a mess. needs editing the code to use it
 
-#### eu5/script_docs_helper.py
+#### [eu5/script_docs_helper.py](./eu5/script_docs_helper.py)
 
 updates `eu5/script_docs_data.py`. Should be done after each major update to help with localising triggers and effects which is partially based on it
 
-#### millennia/generate_tables.py
+#### [millennia/generate_tables.py](./millennia/generate_tables.py)
 
 generates most of the tables on the wiki
 
-#### millennia/generate_templates.py
+#### [millennia/generate_templates.py](./millennia/generate_templates.py)
 
 experimental code to generate tooltip templates
 
-#### millennia/dump_xml.py
+#### [millennia/dump_xml.py](./millennia/dump_xml.py)
 
 exports the XML files from the unity assets. Expects the output folder as the only parameter. The files will be written in subfolders according to the addressables of the unity assets
 
