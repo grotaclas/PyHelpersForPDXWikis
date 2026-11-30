@@ -82,7 +82,7 @@ class ParadoxParser:
                             their parameters to be relative to this base_folder. If it's a plain path, it will get wrapped in a GamePath
 
         """
-        
+
         if isinstance(base_folder, GamePath):
             self.base_folder = base_folder
         else:

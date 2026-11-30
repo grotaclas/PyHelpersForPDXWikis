@@ -63,5 +63,3 @@ class GamePath(Path):
                 return folder.name, path.relative_to(folder)
 
         return None, path.relative_to(self)
-    
-    
