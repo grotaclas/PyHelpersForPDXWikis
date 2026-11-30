@@ -164,7 +164,7 @@ class Country(NameableEntity):
     """Countries"""
 
     def __init__(self, tag: str, display_name: str, color: PdxColor, country_type: str, tier: str, capital_state: State,
-                 cultures: list[Culture], religion: Religion):
+                 cultures: list['Culture'], religion: 'Religion'):
         super().__init__(tag, display_name)
         self.tag = tag
         self.color = color
@@ -206,7 +206,7 @@ class Country(NameableEntity):
 class Culture(Vic3AdvancedEntity):
     """Cultures"""
     color: PdxColor
-    religion: Religion
+    religion: 'Religion'
     heritage: str
     language: str
     
@@ -502,8 +502,8 @@ class Unit(Vic3AdvancedEntity):
     upkeep_modifier: dict[str, list[Modifier]] = {}
     formation_modifier: dict[str, list[Modifier]] = {}
     conscript_peasant_levies: bool = False
-    upgrades: list[Unit] = []
-    group: UnitGroup = None
+    upgrades: list['Unit'] = []
+    group: 'UnitGroup' = None
     combat_unit_image: Tree
     def get_wiki_icon(self, size: str = '') -> str:
         return self.get_wiki_file_tag()
