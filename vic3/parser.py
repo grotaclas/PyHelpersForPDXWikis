@@ -686,7 +686,7 @@ class Vic3Parser(JominiParser):
         unit_groups = {}
         for unit_group_name, unit_group_data in self.parser.parse_folder_as_one_file('common/combat_unit_groups'):
             unit_groups[unit_group_name] = UnitGroup(unit_group_name, self.localize(unit_group_name),
-                                                     unit_group_data['type'],)
+                                                     'army',)
         return self.parse_advanced_entities('common/combat_unit_types', Unit, transform_value_functions={
             'group': lambda group_name: unit_groups[group_name],
             'battle_modifier': self._parse_modifier_data,

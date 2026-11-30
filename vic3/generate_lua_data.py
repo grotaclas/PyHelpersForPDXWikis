@@ -217,7 +217,7 @@ local p = ''' + luadata.serialize(result, indent=' ')
         result = {}
         for unit in self.parser.units.values():
             unit_data = {
-                'icon': f'{unit.group.get_type_icon().capitalize()} {unit.display_name.lower()}.png',
+                # 'icon': f'{unit.group.get_type_icon().capitalize()} {unit.display_name.lower()}.png',
                 'link': unit.display_name,
                 'type': unit.group.display_name,
                 'tech': [tech.name for tech in unit.required_technologies],
