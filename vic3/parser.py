@@ -652,7 +652,7 @@ class Vic3Parser(JominiParser):
 
     def _parse_technologies_from_ideology_data(self, name, data):
         technologies = []
-        if 'country_trigger' in data:
+        if 'country_trigger' in data and data['country_trigger']:
             for techname in data['country_trigger'].find_all('has_technology_researched'):
                     technologies.append(self.technologies[techname])
         return technologies
