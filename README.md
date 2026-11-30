@@ -113,7 +113,7 @@ the [dependencies](#dependencies) and [configure](#configuration) it.
 
 # Dependencies
 
-This project needs python version 3.10 or above (older versions might work as well). requirements.txt contains the
+This project needs python version 3.14 or above (older versions might work as well). requirements.txt contains the
 python modules which are needed for most games. For cs2/millennia requirements-cs2.txt/requirements-millennia.txt
 have to be used instead. requirements-flag.txt is used for (experimental) flag_helper scripts which use
 the game to screenshot flags.
