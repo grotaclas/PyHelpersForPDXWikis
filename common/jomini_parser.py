@@ -386,7 +386,11 @@ class JominiParser(metaclass=ABCMeta):
             return []
         elif isinstance(data[section_name], list):
             if len(data[section_name]) > 0:
-                print(f'Error: duplicate modifier section "{section_name}" in "{name}"')
+                print(f'Warning: duplicate modifier section "{section_name}" in "{name}"')
+                modifiers = []
+                for mod_section in data[section_name]:
+                    modifiers.extend(self._parse_modifier_data(mod_section, modifier_class))
+                return modifiers
             else:
                 return []
         else:
