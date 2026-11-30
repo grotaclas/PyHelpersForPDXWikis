@@ -347,7 +347,7 @@ class CargoDataGenerator(Eu5FileGenerator):
             'event_text': str(event.desc),
             }
             if event.historical_info:
-                event_data['historical_info'] = event.historical_info
+                event_data['historical_info'] = str(event.historical_info)
             if event.fire_only_once:
                 event_data['fire_only_once'] = 'yes'
             if event.after:

@@ -1808,7 +1808,7 @@ class Event(Eu5AdvancedEntity):
     dynamic_historical_event: DynamicHistoricalEvent = None
     fire_only_once: bool = False
     hide_portraits: bool = None
-    historical_info: str = ''
+    historical_info: TriggeredTextHolder = None
     illustration_tags: Tree = None
     image: str = ''
     immediate: Effect = None

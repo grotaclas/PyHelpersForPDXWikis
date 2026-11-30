@@ -657,7 +657,6 @@ class Eu5Parser(JominiParser):
 
             events = self.parse_advanced_entities(unparsed_events, Event,
                                             transform_value_functions={
-                                                'historical_info': self.localize_and_format,
                                                 'option': lambda option: self.parse_advanced_entities(
                                                     Tree({
                                                         option_data['name'] if isinstance(option_data['name'], str) else option_data['name'][0]['text']: option_data
