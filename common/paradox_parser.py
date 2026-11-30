@@ -135,7 +135,7 @@ class ParadoxParser:
         return self._parse_multiple_files_as_one_file(files, overwrite_duplicate_keys_at_level, workarounds)
 
     def _parse_multiple_files_as_one_file(self, files: Iterable[Path], overwrite_duplicate_keys_at_level: int | None,
-                                          workarounds: list[ParsingWorkaround] | None) -> Tree:
+                                          workarounds: list[ParsingWorkaround] | None) -> 'Tree':
         result = Tree({})
         for file in sorted(files, key=attrgetter('name')):
             if overwrite_duplicate_keys_at_level == 0:
