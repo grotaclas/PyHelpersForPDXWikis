@@ -16,6 +16,7 @@ aow4data
 
 # IDEs
 .idea
+*.code-workspace
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -33,3 +34,7 @@ __pycache__/
 /*/experiments*.py
 /*/test.py
 /*/auto_preview.py
+
+# LLM's
+CLAUDE.md
+AGENTS.md
