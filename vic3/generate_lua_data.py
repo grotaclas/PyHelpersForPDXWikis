@@ -264,7 +264,15 @@ local p = ''' + luadata.serialize(result, indent=' ')
         generates https://vic3.paradoxwikis.com/Module:Defines/List
 
         """
-        result = self.parser.defines.to_dict()
+        result = {
+            defines_section: {
+                define: round(value, 6) if isinstance(value, float) else value
+                for define, value in section_members.items()
+            }
+            for defines_section, section_members in self.parser.defines.to_dict().items()
+
+        }
+
         return f'''
 local NDefines = {luadata.serialize(result, indent=' ')}
 '''
