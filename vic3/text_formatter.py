@@ -266,8 +266,11 @@ class Vic3WikiTextFormatter(WikiTextFormatter):
                       self._add_optional_localization, text)
 
         # various special cases
+
+        text = re.sub(r'\\n•\s*(\S)', r'\n* \1', text)
+        text = re.sub(r'(&nbsp;)+\s*(\n|\\n)', r'\2', text)
         text = re.sub(r'(\\n){2,}', '\n\n', text)
-        text = re.sub(r'\\n', '<br />', text)
+        text = re.sub(r'\\n(?!\*)', '<br />', text)
         text = text.replace(r"\\'", "'")
 
         # to support nested formatting, we loop as long as something changes
