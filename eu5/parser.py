@@ -16,20 +16,8 @@ from eu5.eu5lib import *
 from common.jomini_parser import JominiParser
 from common.paradox_lib import NE, AE, ME
 from common.paradox_parser import ParsingWorkaround, ScriptedWorkaround, TreeWithDuplicates, ParadoxParser
+from eu5.game import Eu5GamePath
 from eu5.localization import Eu5Localizer
-
-class Eu5ParadoxParser(ParadoxParser):
-
-    def parse_folder_as_one_file(self, folder: str, recursive=True, file_extension='txt',
-                                 workarounds: list[ParsingWorkaround] = None,
-                                 overwrite_duplicate_keys_at_level: int | None = 0) -> 'Tree':
-        glob = '*.' + file_extension
-        if recursive:
-            glob = '**/' + glob
-        glob = f'{folder}/{glob}'
-        files = list(self.base_folder.glob(glob)) + list(self.base_folder.glob(f'dlc/*/{glob}'))
-        return self._parse_multiple_files_as_one_file(files, overwrite_duplicate_keys_at_level, workarounds)
-
 
 class Eu5Parser(JominiParser):
     _class_property_map_overrides: dict[Type[NE], str] = {
@@ -43,7 +31,7 @@ class Eu5Parser(JominiParser):
     localizer: Eu5Localizer
 
     def __init__(self, game_installation: Path = EU5DIR, language: str = 'english'):
-        self.parser = Eu5ParadoxParser(game_installation / 'game')
+        self.parser = ParadoxParser(Eu5GamePath(game_installation / 'game'))
         self._entity_reference_cache = {}
         self.localizer = Eu5Localizer(game_installation, language)
 
@@ -630,7 +618,8 @@ class Eu5Parser(JominiParser):
         event_option_attributes.add('name')
         event_files = {}
         for path, filedata in self.parser.parse_files('in_game/events/**/*.txt', [ScriptedWorkaround()]):
-            filename = str(path.relative_to(self.parser.base_folder / 'in_game/events' ))
+            dlc_folder, relative_path = self.parser.base_folder.split_dlc_path(path)
+            filename = relative_path.relative_to('in_game/events').as_posix()
             namespaces = []
             scripted_triggers = {}
             scripted_effects = {}
@@ -668,7 +657,6 @@ class Eu5Parser(JominiParser):
 
             events = self.parse_advanced_entities(unparsed_events, Event,
                                             transform_value_functions={
-                                                'historical_info': self.localize_and_format,
                                                 'option': lambda option: self.parse_advanced_entities(
                                                     Tree({
                                                         option_data['name'] if isinstance(option_data['name'], str) else option_data['name'][0]['text']: option_data
@@ -689,7 +677,7 @@ class Eu5Parser(JominiParser):
             if len(events) > 0:
                 event_file = EventFile(path=path, filename=filename, namespaces=namespaces,
                                        scripted_triggers=scripted_triggers, scripted_effects=scripted_effects,
-                                       events=events)
+                                       events=events, dlc_folder=dlc_folder)
                 for event in events.values():
                     event.event_file = event_file
                 event_files[filename] = event_file

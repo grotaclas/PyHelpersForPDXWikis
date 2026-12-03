@@ -15,6 +15,8 @@ from collections.abc import MutableMapping, Iterable
 from tempfile import mkstemp
 from typing import Callable, Any, Iterator, Sequence
 
+from common.game_path import GamePath
+
 try:  # when used by PyHelpersForPDXWikis
     from PyHelpersForPDXWikis.localsettings import RAKALY_CLI
 except:  # when used by ck2utils
@@ -73,13 +75,18 @@ class ScriptedWorkaround(ParsingWorkaround):
 class ParadoxParser:
     """the parse_ methods parse paradox development studio game scripts into python objects"""
 
-    def __init__(self, base_folder: Path):
+    def __init__(self, base_folder: Path | GamePath):
         """
         Args:
              base_folder: the base for the files which will be parsed. The various parse_ methods expect
-                            their parameters to be relative to this base_folder
+                            their parameters to be relative to this base_folder. If it's a plain path, it will get wrapped in a GamePath
+
         """
-        self.base_folder = base_folder
+
+        if isinstance(base_folder, GamePath):
+            self.base_folder = base_folder
+        else:
+            self.base_folder = GamePath(base_folder)
 
     def parse_files(self, glob: str, workarounds: list[ParsingWorkaround] = None) -> Iterator[tuple[Path, 'Tree']]:
         """Generator to parse all files which match the glob with rakaly. The files are parsed in alphabetical order.
@@ -94,7 +101,7 @@ class ParadoxParser:
         Returns:
             An iterator over tuples of the file path and a Tree with the result
         """
-        for file in sorted(self.base_folder.glob(glob)):
+        for file in sorted(self.base_folder.glob_including_dlc(glob)):
             yield file, self._really_parse_file(file, workarounds)
 
     def parse_folder_as_one_file(self, folder: str, recursive=True, file_extension='txt',
@@ -124,7 +131,7 @@ class ParadoxParser:
         if recursive:
             glob = '**/' + glob
         glob = f'{folder}/{glob}'
-        files = self.base_folder.glob(glob)
+        files = self.base_folder.glob_including_dlc(glob)
         return self._parse_multiple_files_as_one_file(files, overwrite_duplicate_keys_at_level, workarounds)
 
     def _parse_multiple_files_as_one_file(self, files: Iterable[Path], overwrite_duplicate_keys_at_level: int | None,

@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 from operator import attrgetter
 from typing import Any, Iterable
@@ -288,10 +289,16 @@ class CargoDataGenerator(Eu5FileGenerator):
         return self.create_cargo_template_call('CountryCargo', country_data_for_cargo, include_header_level)
 
     def apply_event_template(self, event_file: EventFile, events_wiki_text: str) -> str:
+        path_text = ""
+        if event_file.dlc_folder:
+            path_text = f'{{{{path|{event_file.dlc_folder}/in_game/events/{event_file.filename}|dlc}}}}'
+        else:
+            path_text = f'{{{{path|events/{event_file.filename}|in_game}}}}'
+
         template = """{version_tag}
 {{{{computer generated}}}}
 
-{page_description}<ref>The script code is located in {{{{path|events/{filename}|in_game}}}}</ref>
+{page_description}<ref>The script code is located in {path_text}</ref>
 
 == Events ==
 {{{{box wrapper}}}}
@@ -303,6 +310,7 @@ class CargoDataGenerator(Eu5FileGenerator):
         topic_events_description = 'This is a list of events relating to [[{topic}]].'
         country_events_description = 'This is a list of all {{{{icon|event|w=20px}}}} events for {{{{flag|{country}}}}}.'
         topic = event_file.path.stem.lower()
+        topic = re.sub(r'^d\d{3}_', '', topic)
         topic = topic.removesuffix('_events')
         topic = topic.removesuffix('_event')
         topic = topic.removesuffix('_flavor')
@@ -312,7 +320,7 @@ class CargoDataGenerator(Eu5FileGenerator):
         else:
             description = topic_events_description.format(topic=topic.replace('_', ' '))
 
-        return template.format(version_tag=self.get_version_header(), page_description=description, filename=event_file.filename, events=events_wiki_text)
+        return template.format(version_tag=self.get_version_header(), page_description=description, events=events_wiki_text, path_text=path_text)
 
     def generate_events_cargo(self):
         result = {}
@@ -337,7 +345,7 @@ class CargoDataGenerator(Eu5FileGenerator):
             'event_text': str(event.desc),
             }
             if event.historical_info:
-                event_data['historical_info'] = event.historical_info
+                event_data['historical_info'] = str(event.historical_info)
             if event.fire_only_once:
                 event_data['fire_only_once'] = 'yes'
             if event.after:

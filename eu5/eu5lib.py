@@ -1808,7 +1808,7 @@ class Event(Eu5AdvancedEntity):
     dynamic_historical_event: DynamicHistoricalEvent = None
     fire_only_once: bool = False
     hide_portraits: bool = None
-    historical_info: str = ''
+    historical_info: TriggeredTextHolder = None
     illustration_tags: Tree = None
     image: str = ''
     immediate: Effect = None
@@ -1837,6 +1837,7 @@ class EventFile(ParsableObject):
     scripted_effects: dict[str, ScriptedEffect]
     scripted_triggers: dict[str, ScriptedTrigger]
     events: dict[str, Event]
+    dlc_folder: str | None = None
 
 
 class DLC(Eu5AdvancedEntity):
